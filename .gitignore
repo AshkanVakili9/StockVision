@@ -1,0 +1,12 @@
+.env
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+backend/staticfiles/
+
+# Videos, datasets and weights are too large for git
+ai-service/data/*
+ai-service/models/*
+ai-service/runs/
+!.gitkeep

@@ -4,6 +4,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 backend/staticfiles/
+backend/db.sqlite3
 
 # Videos, datasets and weights are too large for git
 ai-service/data/*

@@ -96,6 +96,22 @@ AI_CLASSES=["person"]
 
 <div dir="rtl">
 
+## آموزش مدل کارتن
+
+</div>
+
+```bash
+cd ai-service
+python -m training.prepare_data   # downloads 593 images to data/carton
+python -m training.train          # writes models/carton.pt
+```
+
+<div dir="rtl">
+
+عکس‌ها از Open Images هستند و همگی لایسنس [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) دارند که استفادهٔ تجاری را با ذکر نام عکاس مجاز می‌کند. نام عکاس و لینک هر عکس در `ai-service/training/cartons.csv` است. کادرها از [Open Images](https://storage.googleapis.com/openimages/web/index.html) با لایسنس CC BY 4.0 گرفته شده‌اند و فقط کادرهای کارتن نگه داشته شده‌اند.
+
+این عکس‌ها از انبار شما نیستند. این مدل فقط نقطهٔ شروع است و دقت شمارش باید با ویدئوی واقعی سنجیده شود.
+
 ## قدم‌های بعدی
 
 1. جمع‌آوری ویدئوی واقعی و دیتاست کارتن و پالت، آموزش مدل

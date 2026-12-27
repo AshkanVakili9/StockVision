@@ -2,3 +2,4 @@ __pycache__
 .venv
 .pytest_cache
 staticfiles
+db.sqlite3

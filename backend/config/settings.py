@@ -58,8 +58,12 @@ TEMPLATES = [
     },
 ]
 
-DATABASES = {"default": env.db("DATABASE_URL")}
-CACHES = {"default": env.cache("REDIS_URL")}
+# Without these variables Django needs no other service: a SQLite file and an in-memory cache.
+# Docker always sets both, to PostgreSQL and Redis.
+DATABASES = {
+    "default": env.db("DATABASE_URL", default=f"sqlite:///{(BASE_DIR / 'db.sqlite3').as_posix()}")
+}
+CACHES = {"default": env.cache("REDIS_URL", default="locmemcache://")}
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": f"django.contrib.auth.password_validation.{name}"}

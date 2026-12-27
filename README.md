@@ -39,25 +39,54 @@ docker compose exec backend python manage.py createsuperuser
 
 ## توسعه
 
-**فرانت‌اند** (بک‌اند با Docker روی پورت 8000 در دسترس است):
+### کار روی فرانت، بدون Docker
+
+پیش‌نیاز: Python 3.12 یا جدیدتر و Node.js 22. به PostgreSQL و Redis نیازی نیست؛ جنگو از یک فایل SQLite استفاده می‌کند.
+
+**۱. بک‌اند** (ترمینال اول، از پوشه اصلی پروژه):
 
 </div>
 
 ```bash
-docker compose up -d backend
-cd frontend
-npm install
-npm run dev                 # http://localhost:3000
+copy .env.example .env          # Linux/macOS: cp .env.example .env
+cd backend
+python -m venv .venv
+.venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo      # sample data
+python manage.py createsuperuser
+python manage.py runserver      # http://localhost:8000
 ```
 
 <div dir="rtl">
 
-**بک‌اند** (تست‌ها داخل محیط محلی اجرا می‌شوند):
+**۲. فرانت** (ترمینال دوم، از پوشه اصلی پروژه):
 
 </div>
 
 ```bash
-docker compose up -d db redis
+cd frontend
+npm install
+npm run dev                     # http://localhost:3000
+```
+
+<div dir="rtl">
+
+فرانت خودش به `http://localhost:8000` وصل می‌شود. با کاربری که ساختید وارد http://localhost:3000 شوید. دفعه‌های بعد فقط فعال کردن `.venv`، `runserver` و `npm run dev` لازم است.
+
+- مستندات API: http://localhost:8000/api/docs/
+- برای شروع دوباره با داده تمیز، `runserver` را ببندید، فایل `backend/db.sqlite3` را پاک کنید و از `migrate` ادامه دهید.
+- اگر آدرس بک‌اند فرق دارد، در `frontend/.env.local` بنویسید: `BACKEND_URL=http://...`
+
+### کار روی بک‌اند و AI
+
+**بک‌اند** (با PostgreSQL و Redis، مثل نسخه نهایی):
+
+</div>
+
+```bash
+docker compose up -d db redis   # and uncomment DATABASE_URL and REDIS_URL in .env
 cd backend
 python -m venv .venv
 .venv\Scripts\activate      # Linux/macOS: source .venv/bin/activate
